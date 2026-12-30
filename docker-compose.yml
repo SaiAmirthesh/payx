@@ -3,13 +3,14 @@ services:
     image: postgres:18-alpine
     container_name: payx-postgres
     environment:
-      POSTGRES_USER: payx
+      POSTGRES_USER: payments
       POSTGRES_PASSWORD: payments
       POSTGRES_DB: payments
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql
+      - ./deploy/postgres:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U payx -d payments"]
       interval: 5s
