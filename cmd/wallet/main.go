@@ -33,7 +33,7 @@ func main(){
 	go func(){
 		logger.Info("Wallet service listening","addr",srv.Addr)
 		if err := srv.ListenAndServe();err!=nil && !errors.Is(err,http.ErrServerClosed){
-			logger.Error("server failed","err",nil);
+			logger.Error("server failed","err",err);
 			os.Exit(1)
 		}
 	}()
